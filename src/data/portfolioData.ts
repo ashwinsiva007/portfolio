@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
     degree: 'B.Tech – Artificial Intelligence and Data Science',
     institution: 'Sri Shakthi Institute of Engineering and Technology (SIET)',
     location: 'Coimbatore, Tamil Nadu, India',
-    status: 'Currently pursuing second year.'
+    status: 'Second Year | CGPA: 8.50'
   },
   links: {
     github: 'https://github.com/ashwinsiva007',
