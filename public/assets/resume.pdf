@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2533 >>
+stream
+BT
+/F1 22 Tf 40 740 Td (Ashwin Sivaram) Tj
+/F1 12 Tf 0 -20 Td (AI & Data Science Engineering Student) Tj
+/F1 10 Tf 0 -16 Td (Email: ashwinsivaram007@gmail.com | Location: Coimbatore, Tamil Nadu, India) Tj
+0 -14 Td (GitHub: github.com/ashwinsiva007 | LinkedIn: linkedin.com/in/ashwin-sivaram-55010836b) Tj
+0 -25 Td (----------------------------------------------------------------------------------------------------) Tj
+/F1 14 Tf 0 -22 Td (EDUCATION) Tj
+/F1 11 Tf 0 -16 Td (B.Tech in Artificial Intelligence and Data Science) Tj
+/F1 10 Tf 0 -14 Td (Sri Shakthi Institute of Engineering and Technology | Expected Graduation: 2029) Tj
+0 -25 Td (----------------------------------------------------------------------------------------------------) Tj
+/F1 14 Tf 0 -22 Td (EXPERIENCE) Tj
+/F1 11 Tf 0 -16 Td (Data Science Intern - Thiranex) Tj
+/F1 10 Tf 0 -14 Td (- Performed exploratory data analysis (EDA), data cleaning, and feature engineering.) Tj
+0 -14 Td (- Built and evaluated machine learning models using Python, Pandas, NumPy, and Scikit-learn.) Tj
+0 -14 Td (- Created data visualizations with Matplotlib to extract key business insights.) Tj
+0 -25 Td (----------------------------------------------------------------------------------------------------) Tj
+/F1 14 Tf 0 -22 Td (FEATURED PROJECTS) Tj
+/F1 11 Tf 0 -16 Td (1. AI DashCam Pro) Tj
+/F1 10 Tf 0 -14 Td (   Real-time road safety system detecting drowsiness, phone usage, and fatigue using Computer Vision.) Tj
+0 -14 Td (   Technologies: Python, OpenCV, MediaPipe, YOLO, Firebase, Flutter) Tj
+/F1 11 Tf 0 -18 Td (2. Indoor Navigation System) Tj
+/F1 10 Tf 0 -14 Td (   AI-assisted indoor wayfinding platform with interactive maps and route planning algorithms.) Tj
+0 -14 Td (   Technologies: React, Node.js, AI, Navigation Algorithms) Tj
+/F1 11 Tf 0 -18 Td (3. AI Resume Analyzer) Tj
+/F1 10 Tf 0 -14 Td (   NLP application extracting resume data and scoring candidate profile compatibility.) Tj
+0 -14 Td (   Technologies: Python, NLP, Scikit-learn, SpaCy, Pandas) Tj
+0 -25 Td (----------------------------------------------------------------------------------------------------) Tj
+/F1 14 Tf 0 -22 Td (TECHNICAL SKILLS) Tj
+/F1 10 Tf 0 -16 Td (Languages: Python, Java, JavaScript, SQL, HTML, CSS) Tj
+0 -14 Td (Libraries & ML: Pandas, NumPy, Matplotlib, OpenCV, MediaPipe, Scikit-learn) Tj
+0 -14 Td (Tools & Platforms: Git, GitHub, VS Code, Google Colab, Firebase, Vercel) Tj
+0 -14 Td (Domains: Artificial Intelligence, Machine Learning, Computer Vision, Data Science) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000240 00000 n 
+0000000320 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+395
+%%EOF
