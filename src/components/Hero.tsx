@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
               {/* Statement Headline with Editorial Serif Italic Accent */}
               <div className="space-y-1">
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.05]">
-                  AN AI &amp; DATA SCIENCE
+                  AI &amp; DATA SCIENCE
                 </h1>
                 <div className="text-3xl sm:text-5xl lg:text-6xl font-editorial-italic text-lime-neon tracking-tight drop-shadow-[0_0_20px_rgba(187,244,61,0.25)]">
                   &amp; Developer
