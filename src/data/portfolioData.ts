@@ -4,7 +4,7 @@ export const PERSONAL_INFO = {
   name: 'Ashwin Sivaram',
   headline: 'AI & Data Science Developer | Problem Solver | Technology Enthusiast',
   tagline: 'Minimal in appearance. Powerful in identity. Intelligent in execution.',
-  introduction: "Hey, I'm Ashwin Sivaram — an AI & Data Science developer passionate about transforming ideas into intelligent, practical, and impactful technology solutions. I enjoy exploring emerging technologies, solving challenging problems, and building applications that make a difference.",
+  introduction: "Hey, I'm Ashwin Sivaram — AI & Data Science developer passionate about transforming ideas into intelligent, practical, and impactful technology solutions. I enjoy exploring emerging technologies, solving challenging problems, and building applications that make a difference.",
   education: {
     degree: 'B.Tech – Artificial Intelligence and Data Science',
     institution: 'Sri Shakthi Institute of Engineering and Technology (SIET)',
