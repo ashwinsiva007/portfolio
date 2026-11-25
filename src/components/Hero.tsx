@@ -37,7 +37,7 @@ export const Hero: React.FC = () => {
                   AI &amp; DATA SCIENCE
                 </h1>
                 <div className="text-3xl sm:text-5xl lg:text-6xl font-editorial-italic text-lime-neon tracking-tight drop-shadow-[0_0_20px_rgba(187,244,61,0.25)]">
-                  &amp; Developer
+                  Developer
                 </div>
               </div>
 
