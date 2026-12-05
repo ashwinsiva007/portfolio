@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Linkedin, Github, FileDown, ArrowUpRight, CheckCircle2, Send, Copy, Check, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -14,8 +14,28 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [countdown, setCountdown] = useState(5);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (!submitted) return;
+
+    setCountdown(5);
+    const intervalId = window.setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(intervalId);
+          setSubmitted(false);
+          setSubmitError(null);
+          return 5;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, [submitted]);
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -43,6 +63,7 @@ export const Contact: React.FC = () => {
       // text/plain avoids CORS preflight OPTIONS requests that Google Apps Script does not handle
       const response = await fetch(PERSONAL_INFO.contactSheetEndpoint, {
         method: 'POST',
+        redirect: 'follow',
         headers: {
           'Content-Type': 'text/plain;charset=utf-8',
         },
@@ -215,9 +236,12 @@ export const Contact: React.FC = () => {
               {submitted ? (
                 <div className="p-8 rounded-xl bg-dark-surface border border-lime-neon/40 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-lime-neon mx-auto" />
-                  <h4 className="font-display font-bold text-lg text-white">Message Sent!</h4>
+                  <h4 className="font-display font-bold text-lg text-white">Message Sent Successfully!</h4>
                   <p className="text-xs text-slate-300 max-w-md mx-auto">
-                    Thank you for reaching out! Your details and message have been submitted directly and I will get back to you soon.
+                    Thank you for reaching out! Your details and message have been saved directly.
+                  </p>
+                  <p className="text-[11px] font-mono text-lime-neon">
+                    Refreshing contact form in {countdown}s...
                   </p>
                   <button
                     onClick={() => {
