@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, Github, FileDown, ArrowUpRight, CheckCircle2, Send, Copy, Check } from 'lucide-react';
+import { Mail, Linkedin, Github, FileDown, ArrowUpRight, CheckCircle2, Send, Copy, Check, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -14,6 +14,7 @@ export const Contact: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const validate = () => {
@@ -32,13 +33,38 @@ export const Contact: React.FC = () => {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     if (!validate()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      // text/plain avoids CORS preflight OPTIONS requests that Google Apps Script does not handle
+      const response = await fetch(PERSONAL_INFO.contactSheetEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result.status !== 'success') {
+        throw new Error(result.message || 'Unable to save message to Google Sheet.');
+      }
+
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setErrors({});
       setSubmitted(true);
       confetti({
         particleCount: 80,
@@ -46,10 +72,12 @@ export const Contact: React.FC = () => {
         origin: { y: 0.8 },
         colors: ['#bef264', '#a3e635', '#ffffff']
       });
-
-      // Direct fallback to native email client
-      window.location.href = `mailto:${PERSONAL_INFO.links.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`From: ${formData.name} (${formData.email})\n\n${formData.message}`)}`;
-    }, 700);
+    } catch (error) {
+      const errMsg = error instanceof Error ? error.message : 'Network error occurred.';
+      setSubmitError(`Could not send message right now (${errMsg}). Please try again or email ${PERSONAL_INFO.links.email} directly.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const copyEmail = () => {
@@ -187,12 +215,15 @@ export const Contact: React.FC = () => {
               {submitted ? (
                 <div className="p-8 rounded-xl bg-dark-surface border border-lime-neon/40 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-lime-neon mx-auto" />
-                  <h4 className="font-display font-bold text-lg text-white">Message Prepared</h4>
+                  <h4 className="font-display font-bold text-lg text-white">Message Sent!</h4>
                   <p className="text-xs text-slate-300 max-w-md mx-auto">
-                    Your message has been formatted. If your email application did not launch automatically, you can also write directly to <span className="text-lime-neon font-mono font-bold">{PERSONAL_INFO.links.email}</span>.
+                    Thank you for reaching out! Your details and message have been submitted directly and I will get back to you soon.
                   </p>
                   <button
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setSubmitError(null);
+                    }}
                     className="mt-2 px-5 py-2 rounded-full bg-lime-neon text-dark-bg text-xs font-bold font-mono hover:bg-lime-bright transition-colors"
                   >
                     Send Another Message
@@ -271,6 +302,13 @@ export const Contact: React.FC = () => {
                     {errors.message && <p className="text-[10px] text-red-400 font-mono">{errors.message}</p>}
                   </div>
 
+                  {submitError && (
+                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 flex items-start gap-2.5 text-xs text-red-300">
+                      <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   {/* Submit Button in Electric Lime */}
                   <button
                     type="submit"
@@ -278,7 +316,7 @@ export const Contact: React.FC = () => {
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-lime-neon hover:bg-lime-bright text-dark-bg text-xs font-extrabold tracking-wide transition-all shadow-lg shadow-lime-neon/20 hover:shadow-lime-neon/40 disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <span>Formatting Message...</span>
+                      <span>Sending Message...</span>
                     ) : (
                       <span className="flex items-center gap-2">
                         <Send className="w-3.5 h-3.5 stroke-[2.5]" />

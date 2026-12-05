@@ -16,6 +16,7 @@ export const PERSONAL_INFO = {
     linkedin: 'https://linkedin.com/in/ashwin-sivaram-55010836b',
     email: 'ashwinsivaram007@gmail.com'
   },
+  contactSheetEndpoint: 'https://script.google.com/macros/s/AKfycbyyh5KBmvRY6Pg35Uxj5ycxQFUEh6jjAUyHQGfjBBYfo2PxU5pLjmVL95dqSbRngb4T/exec',
   avatarVisual: '/assets/images/profile.png'
 };
 
